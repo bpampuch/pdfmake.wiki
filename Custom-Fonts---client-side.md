@@ -5,9 +5,12 @@ vfs_fonts.js assigns a "virtual-file-system" object to ```pdfMake.vfs```
 Each key of this object is a filename, while value contains base64 encoded file content.
 
 When you run
-
 ```
-grunt dump_dir
+gulp buildFonts
+```
+or
+```
+grunt buildFonts
 ```
 
 a new vfs_fonts.js is created, containing all files from ```examples/fonts``` directory.
@@ -24,7 +27,7 @@ To use custom fonts, 3 steps are required:
 
 Copy your fonts to examples/fonts directory
 
-run ```grunt dump_dir``` (you can update Gruntfile.js if you'd like to change base directory or add an alternative config for dump_dir task)
+run ```gulp buildFonts``` or ```grunt buildFonts``` (you can update `gulpfile.js`/`Gruntfile.js` if you'd like to change base directory or add an alternative config for `buildFonts`/`dump_dir` task)
 
 Use your new **build/vfs_fonts.js** on your web page
 
