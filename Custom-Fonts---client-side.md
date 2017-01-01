@@ -8,10 +8,6 @@ When you run
 ```
 gulp buildFonts
 ```
-or
-```
-grunt buildFonts
-```
 
 a new vfs_fonts.js is created, containing all files from ```examples/fonts``` directory.
 
@@ -27,7 +23,7 @@ To use custom fonts, 3 steps are required:
 
 Copy your fonts to examples/fonts directory
 
-run ```gulp buildFonts``` or ```grunt buildFonts``` (you can update `gulpfile.js`/`Gruntfile.js` if you'd like to change base directory or add an alternative config for `buildFonts`/`dump_dir` task)
+run ```gulp buildFonts``` (you can update `gulpfile.js` if you'd like to change base directory or add an alternative config for `buildFonts` task)
 
 Use your new **build/vfs_fonts.js** on your web page
 
