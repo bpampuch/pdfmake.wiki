@@ -58,7 +58,7 @@ By default pdfMake uses the following structure:
                 normal: 'Roboto-Regular.ttf',
                 bold: 'Roboto-Medium.ttf',
                 italics: 'Roboto-Italic.ttf',
-                bolditalics: 'Roboto-Italic.ttf'
+                bolditalics: 'Roboto-MediumItalic.ttf'
         }
 };
 ```
