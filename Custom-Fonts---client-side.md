@@ -1,5 +1,3 @@
-Copied from [Use custom font](https://github.com/bpampuch/pdfmake/issues/33)
-
 vfs_fonts.js assigns a "virtual-file-system" object to ```pdfMake.vfs```
 
 Each key of this object is a filename, while value contains base64 encoded file content.
@@ -10,8 +8,6 @@ gulp buildFonts
 ```
 
 a new vfs_fonts.js is created, containing all files from ```examples/fonts``` directory.
-
-I'm not sure if LICENSE.txt is required or not for Roboto. I've included it just to make sure I don't break the license.
 
 To use custom fonts, 3 steps are required:
 
@@ -27,7 +23,7 @@ run ```gulp buildFonts``` (you can update `gulpfile.js` if you'd like to change 
 
 Use your new **build/vfs_fonts.js** on your web page
 
-BTW - the above action dumps all files from examples/fonts (not only fonts), which means you could put images there, run grunt dump_dir and reference them by name in doc-definition-object
+BTW - the above action dumps all files from examples/fonts (not only fonts), which means you could put images there, run gulp buildFonts and reference them by name in doc-definition-object
 
 **2. define font family**
 
@@ -80,3 +76,6 @@ var docDefinition = {
 I know this it is overly complicated at the moment.
 
 I'm going to change it in 0.2.0
+
+
+Source: [Use custom font](https://github.com/bpampuch/pdfmake/issues/33)
