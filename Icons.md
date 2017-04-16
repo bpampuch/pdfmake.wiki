@@ -1,0 +1,1 @@
+see issue https://github.com/bpampuch/pdfmake/issues/948#issuecomment-293542550
