@@ -38,6 +38,12 @@ before calling pdfMake.createPdf(docDefinition) set pdfMake.fonts to the followi
    },
    anotherFontName: {
      (...)
+   },
+
+   // example of usage fonts in colleciton
+   PingFangSC: {
+     normal: ['fonts/pingfang.ttc', 'PingFangSC-Regular'],
+     bold: ['fonts/pingfang.ttc', 'PingFangSC-Semibold'],
    }
 }
 ```
