@@ -16,7 +16,7 @@ gulp buildFonts
 To use custom fonts, 3 steps are required:
 
 1. create a new `vfs_fonts.js` file containing your font files
-1. assign pdfMake.fonts in your javascript
+1. assign `pdfMake.fonts` in your javascript
 1. specify the font in your doc-definition
 
 
@@ -32,11 +32,11 @@ To use custom fonts, 3 steps are required:
 
 * Include your new **build/vfs_fonts.js** file in your code (in the same way you include `pdfmake.js` or `pdfmake.min.js`).
 
-The above actions embed all files from ```examples/fonts```, not only fonts (into a local key/value variable `pdfMake.vfs`). Which means you could put images in there, run ```gulp buildFonts```, and reference them by filename in your doc-definition object.
+The above `buildFonts` action embeds **all** files from ```examples/fonts``` (into a local key/value variable `pdfMake.vfs`) - not only fonts. Which means you could put images in there, run ```gulp buildFonts```, and reference them by filename in your doc-definition object.
 
 You don't need to reference the files in ```examples/fonts``` anymore because all files have been copied to the `vfs_fonts.js`.
 
-**2. assign pdfMake.fonts in your javascript**
+**2. assign `pdfMake.fonts` in your javascript**
 
 In your code, before calling `pdfMake.createPdf(docDefinition)` set `pdfMake.fonts` as in the example below (notice we don't specify paths, just filenames):
 
