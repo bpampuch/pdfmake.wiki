@@ -21,15 +21,17 @@ Copy your fonts to examples/fonts directory
 
 run ```gulp buildFonts``` (you can update `gulpfile.js` if you'd like to change base directory or add an alternative config for `buildFonts` task)
 
+If that command fails for any reason run ```npm install``` and try again.
+
 Use your new **build/vfs_fonts.js** on your web page
 
 BTW - the above action dumps all files from examples/fonts (not only fonts), which means you could put images there, run gulp buildFonts and reference them by name in doc-definition-object
 
 **2. define font family**
 
-before calling pdfMake.createPdf(docDefinition) set pdfMake.fonts to the following object:
+before calling pdfMake.createPdf(docDefinition) set pdfMake.fonts as in the example below (notice, no paths, just filenames):
 ```
-{
+pdfMake.fonts = {
    yourFontName: {
      normal: 'fontFile.ttf',
      bold: 'fontFile2.ttf',
@@ -50,7 +52,7 @@ before calling pdfMake.createPdf(docDefinition) set pdfMake.fonts to the followi
 
 keys are font-family names you can later use in doc-definition
 
-Each font-family defines 4 properties: normal, bold, italics and bolditalics referring to appropriate files (by default these are file paths relative to examples/fonts/)
+Each font-family defines 4 properties: normal, bold, italics and bolditalics referring to appropriate files (by default these are file paths relative to examples/fonts/). You should define all 4 components (even if they all point to the same font file).
 
 By default pdfMake uses the following structure:
 
