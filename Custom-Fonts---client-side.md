@@ -1,35 +1,44 @@
-vfs_fonts.js assigns a "virtual-file-system" object to ```pdfMake.vfs```
+pdfMake uses the Roboto font by default. This guide explains how to use your own fonts with pdfMake (in client-side code).
 
-Each key of this object is a filename, while value contains base64 encoded file content.
+**TL;DR**
 
-When you ```cd``` into the pdfmake folder and run
+pdfMake uses a 2nd file: `vfs_fonts.js` for fonts (and other files) you wish to embed into your generated PDFs.
+
+When you run
 ```
 gulp buildFonts
 ```
 
-a new vfs_fonts.js is created, containing all files from the local ```examples/fonts``` directory.
+(from the pdfMake directory) a new ```build/vfs_fonts.js``` file is created containing an **embedded copy** of all files from the local ```examples/fonts``` subdirectory (in a key/value object `pdfMake.vfs`).
+
+**Detailed Instructions**
 
 To use custom fonts, 3 steps are required:
 
-1. create vfs_fonts.js (containing your fonts)
-1. define font family
-1. change font family in doc-definition-object
+1. create a new `vfs_fonts.js` file containing your font files
+1. assign pdfMake.fonts in your javascript
+1. specify the font in your doc-definition
 
-**1. create vfs_fonts.js containing your fonts**
 
-Copy your fonts to examples/fonts directory.
+**1. create a new `vfs_fonts.js` containing your font files**
 
-run ```npm install``` to ensure all prerequisites modules are installed.
+* Create the ```examples/fonts``` subdirectory in your pdfMake code directory, if it doesn't already exist.
 
-run ```gulp buildFonts``` (you can update `gulpfile.js` if you'd like to change base directory or add an alternative config for `buildFonts` task).
+* Copy your fonts (and other files you wish to embed) into the ```examples/fonts``` subdirectory.
 
-Use your new **build/vfs_fonts.js** on your web page (include it the same way you include the pdfmake.js).
+* Run ```npm install``` (from the pdfMake directory) to ensure all prerequisites modules are installed.
 
-BTW - the above action dumps all files from examples/fonts (not only fonts), which means you could put images there, run gulp buildFonts and reference them by name in doc-definition-object
+* Run ```gulp buildFonts``` to  create a new ```build/vfs_fonts.js``` (you can update `gulpfile.js` to change the base directory path or to add an alternative config for the `buildFonts` task).
 
-**2. define font family**
+* Include your new **build/vfs_fonts.js** file in your code (in the same way you include `pdfmake.js` or `pdfmake.min.js`).
 
-In your code, before calling pdfMake.createPdf(docDefinition) set pdfMake.fonts as in the example below (notice, no paths, just filenames):
+The above actions embed all files from ```examples/fonts```, not only fonts (into a local key/value variable `pdfMake.vfs`). Which means you could put images in there, run ```gulp buildFonts```, and reference them by filename in your doc-definition object.
+
+You don't need to reference the files in ```examples/fonts``` anymore because all files have been copied to the `vfs_fonts.js`.
+
+**2. assign pdfMake.fonts in your javascript**
+
+In your code, before calling `pdfMake.createPdf(docDefinition)` set `pdfMake.fonts` as in the example below (notice we don't specify paths, just filenames):
 
 ```
 pdfMake.fonts = {
@@ -45,15 +54,15 @@ pdfMake.fonts = {
 
    // example of usage fonts in collection
    PingFangSC: {
-     normal: ['fonts/pingfang.ttc', 'PingFangSC-Regular'],
-     bold: ['fonts/pingfang.ttc', 'PingFangSC-Semibold'],
+     normal: ['pingfang.ttc', 'PingFangSC-Regular'],
+     bold: ['pingfang.ttc', 'PingFangSC-Semibold'],
    }
 }
 ```
 
-Keys are font-family names you can later use in doc-definition.
+The keys defined here will be used as font names in your doc-definition styles.
 
-Each font-family defines 4 properties: normal, bold, italics and bolditalics referring to appropriate files (by default these are file paths relative to examples/fonts/). You should define all 4 components (even if they all point to the same font file).
+Each font-family defines 4 properties: normal, bold, italics and bolditalics referring to appropriate files (the ones you embedded from examples/fonts/). You should define all 4 components (even if they all point to the same font file).
 
 By default pdfMake uses the following font structure:
 
@@ -68,9 +77,11 @@ pdfMake.fonts = {
 };
 ```
 
-**3. change font family in doc-definition-object**
+**3. specify the font in your doc-definition**
 
-Currently pdfMake uses 'Roboto' as default family name, so in order to use your font, you should specify it. The easiest way is to set it globally in **defaultStyle**
+pdfMake uses 'Roboto' as default font, so in order to use your font, you should specify it in your doc-definition object.
+
+The easiest way is to set it globally in the **defaultStyle**
 
 ```
 var docDefinition = {
@@ -82,6 +93,8 @@ var docDefinition = {
 ```
 
 
+
+***
 I know this it is overly complicated at the moment, and your font files have to be copied locally to the pdfMake source.
 
 I'm going to change it in 0.2.0
