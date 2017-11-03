@@ -1,6 +1,6 @@
 pdfMake uses the Roboto font by default. This guide explains how to use your own fonts with pdfMake (in client-side code).
 
-**TL;DR**
+## TL;DR ##
 
 pdfMake uses a 2nd file: `vfs_fonts.js` for fonts (and other files) you wish to embed into your generated PDFs.
 
@@ -11,7 +11,7 @@ gulp buildFonts
 
 (from the pdfMake directory) a new ```build/vfs_fonts.js``` file is created containing an **embedded copy** of all files from the local ```examples/fonts``` subdirectory (in a key/value object `pdfMake.vfs`).
 
-**Detailed Instructions**
+# Detailed Instructions #
 
 To use custom fonts, 3 steps are required:
 
@@ -20,7 +20,7 @@ To use custom fonts, 3 steps are required:
 1. specify the font in your doc-definition
 
 
-**1. create a new `vfs_fonts.js` containing your font files**
+## 1. create a new `vfs_fonts.js` containing your font files ##
 
 * Create the ```examples/fonts``` subdirectory in your pdfMake code directory, if it doesn't already exist.
 
@@ -36,11 +36,11 @@ The above `buildFonts` action embeds **all** files from ```examples/fonts``` (in
 
 You don't need to reference the files in ```examples/fonts``` anymore because all files have been copied to the `vfs_fonts.js`.
 
-**2. assign `pdfMake.fonts` in your javascript**
+## 2. assign `pdfMake.fonts` in your javascript ##
 
 In your code, before calling `pdfMake.createPdf(docDefinition)` set `pdfMake.fonts` as in the example below (notice we don't specify paths, just filenames):
 
-```
+```javascript
 pdfMake.fonts = {
    yourFontName: {
      normal: 'fontFile.ttf',
@@ -66,7 +66,7 @@ Each font-family defines 4 properties: normal, bold, italics and bolditalics ref
 
 By default pdfMake uses the following font structure:
 
-```
+```javascript
 pdfMake.fonts = {
         Roboto: {
                 normal: 'Roboto-Regular.ttf',
@@ -77,13 +77,13 @@ pdfMake.fonts = {
 };
 ```
 
-**3. specify the font in your doc-definition**
+## 3. specify the font in your doc-definition ##
 
 pdfMake uses 'Roboto' as default font, so in order to use your font, you should specify it in your doc-definition object.
 
 The easiest way is to set it globally in the **defaultStyle**
 
-```
+```javascript
 var docDefinition = {
   content: (...),
   defaultStyle: {
@@ -92,6 +92,8 @@ var docDefinition = {
 }
 ```
 
+# compile font-file via shell script #
+If you want to compile a font via shell-script you can also look here: [[Building-Fonts-via-bash-script]]
 
 
 ***
@@ -99,5 +101,6 @@ I know this it is overly complicated at the moment, and your font files have to 
 
 I'm going to change it in 0.2.0
 
+***
 
 Source: [Use custom font](https://github.com/bpampuch/pdfmake/issues/33)
