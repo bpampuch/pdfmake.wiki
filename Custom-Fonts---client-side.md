@@ -93,7 +93,7 @@ var docDefinition = {
 ```
 
 # compile font-file via shell script #
-If you want to compile a font via shell-script you can also look here: [[Building-Fonts-via-bash-script]]
+If you want to compile a font via shell-script you can also look here: [[Building-font-file-via-shell-script]]
 
 
 ***
