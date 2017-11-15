@@ -10,7 +10,7 @@ else
 fi
 
 (
-	echo -n "window.pdfMake = window.pdfMake || {}; window.pdfMake.vfs = {"
+	echo -n "this.pdfMake = this.pdfMake || {}; this.pdfMake.vfs = {"
 	for file in "$@"; do
 		file=$1
 		shift
@@ -23,6 +23,6 @@ fi
 			echo -n ","
 		fi
 	done
-	echo -n "}"
+	echo -n "};"
 ) > "$target"
 ```
