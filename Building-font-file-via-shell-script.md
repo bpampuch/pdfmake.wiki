@@ -1,3 +1,5 @@
+For a complete description of use custom fonts in client-side, read the article: [Custom Fonts client side](https://github.com/bpampuch/pdfmake/wiki/Custom-Fonts---client-side)
+
 If you don't want to install gulp and/or just downloaded pdfMake and want to use custom fonts in client-side, you can generate the `vfs_fonts.js` with an bash-script as well:
 
 ```sh
