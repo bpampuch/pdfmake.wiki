@@ -36,6 +36,10 @@ The above `buildFonts` action embeds **all** files from ```examples/fonts``` (in
 
 You don't need to reference the files in ```examples/fonts``` anymore because all files have been copied to the `vfs_fonts.js`.
 
+Other ways:
+* [Building font file via shell script](https://github.com/bpampuch/pdfmake/wiki/Building-font-file-via-shell-script)
+* [Building font file via PHP script](https://github.com/bpampuch/pdfmake/wiki/Building-font-file-via-PHP-script)
+
 ## 2. assign `pdfMake.fonts` in your javascript ##
 
 In your code, before calling `pdfMake.createPdf(docDefinition)` set `pdfMake.fonts` as in the example below (notice we don't specify paths, just filenames):
@@ -91,15 +95,6 @@ var docDefinition = {
   }
 }
 ```
-
-# compile font-file via shell script #
-If you want to compile a font via shell-script you can also look here: [[Building-font-file-via-shell-script]]
-
-
-***
-I know this it is overly complicated at the moment, and your font files have to be copied locally to the pdfMake source.
-
-I'm going to change it in 0.2.0
 
 ***
 
