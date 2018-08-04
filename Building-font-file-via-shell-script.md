@@ -1,4 +1,4 @@
-If you don't want to install gulp and/or just downloaded pdfMake and want to use custom fonts, you can generate the `vfs_fonts.js` with an bash-script as well:
+If you don't want to install gulp and/or just downloaded pdfMake and want to use custom fonts in client-side, you can generate the `vfs_fonts.js` with an bash-script as well:
 
 ```sh
 #!/bin/sh
