@@ -17,12 +17,12 @@ If you don't want to install gulp and/or just downloaded pdfMake and want to use
         }
     }
     $output=substr($output,0,-1);
-	$output .= "}";
+    $output .= "}";
 
     if (isset($_REQUEST['tofile'])) {
-		$fh = fopen('vfs_fonts.js', 'w') or die("CAN'T OPEN FILE FOR WRITING");
-		fwrite($fh,$output);
-		fclose($fh);
+	$fh = fopen('vfs_fonts.js', 'w') or die("CAN'T OPEN FILE FOR WRITING");
+	fwrite($fh,$output);
+	fclose($fh);
         echo 'vjs_fonts.js created';
     } else {
         echo $output;
