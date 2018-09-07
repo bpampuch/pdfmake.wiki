@@ -28,3 +28,8 @@ fi
 	echo -n "};"
 ) > "$target"
 ```
+
+How to use script:
+```sh
+script.sh font1.ttf font2.ttf font3.ttf
+```
