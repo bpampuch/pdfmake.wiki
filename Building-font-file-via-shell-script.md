@@ -36,13 +36,13 @@ script.sh font1.ttf font2.ttf font3.ttf
 
 If you are using a mac you need to change this line
 ```
-		echo -n "$(base64 -**w** 0 $file)"
+		echo -n "$(base64 -w 0 $file)"
 ```
 
-to 
+to (change the flag from `-w` to `-b`)
 
 ```
-		echo -n "$(base64 -**b** 0 $file)"
+		echo -n "$(base64 -b 0 $file)"
 ```
 
 GNU coreutils' `base64` seems to differ to Apple's `base64` in this flag (which prevents line wrapping).
