@@ -1,0 +1,63 @@
+# Standard 14 fonts
+
+PDF contains [standard 14 fonts](http://www.enfocus.com/manuals/ReferenceGuide/PS/18/enUS/en-us/common/pse/concept/c_aa1044513.html).
+
+**Attention!** This fonts supports only **ANSI** code page (only english characters)!
+
+## Use in pdfmake on server-side
+
+Example of usage:
+```js
+var fonts = {
+  Courier: {
+    normal: 'Courier',
+    bold: 'Courier-Bold',
+    italics: 'Courier-Oblique',
+    bolditalics: 'Courier-BoldOblique'
+  },
+  Helvetica: {
+    normal: 'Helvetica',
+    bold: 'Helvetica-Bold',
+    italics: 'Helvetica-Oblique',
+    bolditalics: 'Helvetica-BoldOblique'
+  },
+  Times: {
+    normal: 'Times-Roman',
+    bold: 'Times-Bold',
+    italics: 'Times-Italic',
+    bolditalics: 'Times-BoldItalic'
+  },
+  Symbol: {
+    normal: 'Symbol'
+  },
+  ZapfDingbats: {
+    normal: 'ZapfDingbats'
+  }
+};
+
+var PdfPrinter = require('pdfmake');
+var printer = new PdfPrinter(fonts);
+var fs = require('fs');
+
+var docDefinition = {
+  content: [
+    'First paragraph',
+    'Another paragraph, this time a little bit longer to make sure, this line will be divided into at least two lines',
+  ],
+  defaultStyle: {
+    font: 'Helvetica'
+  }
+};
+
+var pdfDoc = printer.createPdfKitDocument(docDefinition);
+pdfDoc.pipe(fs.createWriteStream('document.pdf'));
+pdfDoc.end();
+```
+
+
+## Use in pdfmake on client-side
+
+TODO
+
+Example of usage:
+TODO
