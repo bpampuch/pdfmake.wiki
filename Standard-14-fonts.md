@@ -1,5 +1,3 @@
-# Standard 14 fonts
-
 PDF contains [standard 14 fonts](http://www.enfocus.com/manuals/ReferenceGuide/PS/18/enUS/en-us/common/pse/concept/c_aa1044513.html).
 
 **Attention!** This fonts supports only **ANSI** code page (only english characters)!
