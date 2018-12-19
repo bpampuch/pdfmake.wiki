@@ -81,6 +81,17 @@ pdfMake.fonts = {
 };
 ```
 
+Alternatively, instead of changing the global value, you can pass the `fonts` object directly to `createPdf`:
+
+```javascript
+pdfMake.createPdf(docDefinition, null, fonts)
+
+// The full signature of createPdf looks like this.
+// tableLayouts, fonts and vfs are all optional - falsy values will cause
+// pdfMake.tableLayouts, pdfMake.fonts or pdfMake.vfs to be used.
+pdfMake.createPdf(docDefinition, tableLayouts, fonts, vfs)
+```
+
 ## 3. specify the font in your doc-definition ##
 
 pdfMake uses 'Roboto' as default font, so in order to use your font, you should specify it in your doc-definition object.
