@@ -1,1 +1,1 @@
-see issue https://github.com/bpampuch/pdfmake/issues/948#issuecomment-293542550
+### This page has moved to [documentation](https://pdfmake.github.io/docs/fonts/icons/).
