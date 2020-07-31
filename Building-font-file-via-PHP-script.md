@@ -1,1 +1,1 @@
-### This page has moved to [documentation](https://pdfmake.github.io/docs/fonts/custom-fonts-client-side/php/).
+### This page has moved to [documentation](https://pdfmake.github.io/docs/fonts/custom-fonts-client-side/vfs/php/).
