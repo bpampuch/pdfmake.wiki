@@ -1,3 +1,3 @@
 Welcome to the pdfmake wiki!
 
-### All pages has moved to [documentation](https://pdfmake.github.io/docs/).
+[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
